@@ -1,0 +1,6 @@
+// Entry point for all styles.
+// Order matters: custom variables must be declared before Bootstrap
+// so that they override its default values.
+@import 'variables';
+@import 'bootstrap/scss/bootstrap';
+@import 'global';

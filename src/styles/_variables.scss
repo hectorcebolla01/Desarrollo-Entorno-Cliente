@@ -1,0 +1,11 @@
+// Provisional palette (the final visual identity is defined in Phase 6).
+$navy: #0b1f3a;
+$income-green: #198754;
+$expense-red: #dc3545;
+$light-gray: #f1f3f5;
+
+// Bootstrap overrides
+$primary: $navy;
+$success: $income-green;
+$danger: $expense-red;
+$light: $light-gray;
