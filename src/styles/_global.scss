@@ -1,0 +1,10 @@
+// Estilos generales que afectan a toda la aplicación.
+@use 'variables' as *;
+
+body {
+  background-color: $color-light-gray;
+}
+
+h1 {
+  color: $color-primary;
+}
