@@ -2,6 +2,7 @@
 // La lógica de cada sección vive en su página, no aquí.
 import { Routes, Route, Navigate } from 'react-router-dom'
 
+import MainLayout from './components/layout/MainLayout.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Transactions from './pages/Transactions.jsx'
 import Accounts from './pages/Accounts.jsx'
@@ -11,18 +12,19 @@ import Advisors from './pages/Advisors.jsx'
 
 function App() {
   return (
-    <main className="container py-4">
-      <Routes>
+    <Routes>
+      {/* Ruta "padre": todas las páginas de dentro se pintan en el <Outlet /> de MainLayout */}
+      <Route element={<MainLayout />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/transactions" element={<Transactions />} />
         <Route path="/accounts" element={<Accounts />} />
         <Route path="/cards" element={<Cards />} />
         <Route path="/appointments" element={<Appointments />} />
         <Route path="/advisors" element={<Advisors />} />
-        {/* Cualquier otra URL vuelve al inicio */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </main>
+      </Route>
+      {/* Cualquier otra URL vuelve al inicio */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
 

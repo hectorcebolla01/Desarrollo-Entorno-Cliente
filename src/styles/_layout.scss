@@ -1,0 +1,20 @@
+// Estilos del layout (Navbar y Sidebar). Diseño provisional hasta la fase 6.
+@use 'variables' as *;
+
+.bg-primary-madbank {
+  background-color: $color-primary;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0; // evita que el menú se estreche si el contenido es ancho
+
+  .nav-link {
+    color: $color-primary;
+
+    &.active {
+      background-color: $color-primary;
+      color: $color-white;
+    }
+  }
+}
