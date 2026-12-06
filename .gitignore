@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# API Flask
+api/venv/
+__pycache__/
+*.pyc
+.env
