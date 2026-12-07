@@ -4,6 +4,7 @@
 import { NavLink } from 'react-router-dom'
 import { LayoutDashboard, ArrowLeftRight, Wallet, CreditCard, CalendarDays, Building2 } from 'lucide-react'
 
+
 // Lista de enlaces: si añadimos una sección nueva, solo hay que tocar este array.
 const menuItems = [
   { path: '/', label: 'Inicio', icon: LayoutDashboard },
@@ -14,9 +15,9 @@ const menuItems = [
   { path: '/offices', label: 'Oficinas', icon: Building2 },
 ]
 
-function Sidebar() {
+function Sidebar({ isOpen, onClose }) {
   return (
-    <aside className="sidebar bg-white border-end p-3">
+    <aside className={`sidebar bg-white border-end p-3 ${isOpen ? 'open' : ''}`}>
       <nav className="nav nav-pills flex-column gap-1">
         {menuItems.map((item) => {
           const Icon = item.icon // en mayúscula para que JSX lo trate como componente
@@ -25,6 +26,7 @@ function Sidebar() {
               key={item.path}
               to={item.path}
               end={item.path === '/'}
+              onClick={onClose}
               className="nav-link d-flex align-items-center gap-2"
             >
               <Icon size={18} />

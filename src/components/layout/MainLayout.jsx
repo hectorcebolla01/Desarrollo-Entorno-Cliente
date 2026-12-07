@@ -5,17 +5,28 @@ import Navbar from './Navbar.jsx'
 import Sidebar from './Sidebar.jsx'
 import { Navigate, Outlet } from 'react-router-dom'
 import { isLoggedIn } from '../../services/clientService.js'
+import { useState } from 'react'
 
 function MainLayout() {
+  // ¿Está abierto el menú en el móvil? Empieza cerrado.
+  const [menuOpen, setMenuOpen] = useState(false)
+
   if (!isLoggedIn()) {
     return <Navigate to="/login" replace />
   }
+
   return (
     <div className="d-flex flex-column min-vh-100">
-      <Navbar />
+      <Navbar onToggleMenu={() => setMenuOpen(!menuOpen)} />
       <div className="d-flex flex-grow-1">
-        <Sidebar />
-        <main className="flex-grow-1 p-4">
+        <Sidebar isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+
+        {/* Fondo oscuro detrás del menú (solo en el móvil y con el menú abierto) */}
+        {menuOpen && (
+          <div className="sidebar-backdrop d-lg-none" onClick={() => setMenuOpen(false)} />
+        )}
+
+        <main className="flex-grow-1 p-3 p-lg-4">
           <Outlet />
         </main>
       </div>
