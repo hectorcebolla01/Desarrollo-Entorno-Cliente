@@ -18,3 +18,8 @@ export function formatAppointmentDate(apiDate) {
     const date = parse(apiDate, 'dd/MM/yyyy HH:mm:ss', new Date())
     return format(date, "EEEE, d 'de' MMMM 'de' yyyy '·' HH:mm", { locale: es })
 }
+
+// "2026-12-05" -> "05/12/2026"  (fechas de los datos simulados)
+export function formatShortDate(isoDate) {
+    return format(parseISO(isoDate), 'dd/MM/yyyy')
+}
