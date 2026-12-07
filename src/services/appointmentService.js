@@ -10,23 +10,23 @@ export function createAppointment(center,date){
 }
 
 // GET /dates (sin body). Todas las citas activas de todos los clientes
-export function getAllAppointment(){
+export function getAllAppointments(){
     return request('/dates')
 }
 
 // GET /date/getByUser (sin body). Solo las citas del cliente conectado
-export function getMyAppointment(){
+export function getMyAppointments(){
     return request("/date/getByUser")
 }
 
 // POST /date/getByDay (con body). Citas de un día concreto.
 // day = 'DD/MM/YYYY'
-export function getAppointmentByDay(day){
+export function getAppointmentsByDay(day){
     return request("/date/getByDay", {method:'POST', body: {day}})
 }
 
 // POST /date/delete (con body). Cancela una cita.
 // La API no la borra: la marca como cancelada (cancel = 1)
-export function cancelApointment(center,date){
+export function cancelAppointment(center,date){
     return request("/date/delete", {method: 'POST', body: {center,date}})
 }
