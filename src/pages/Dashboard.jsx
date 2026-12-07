@@ -9,8 +9,10 @@ import { getAllAppointments } from '../services/appointmentService.js'
 import { useAppointments } from '../hooks/useAppointments.js'
 import { accounts, transactions } from '../data/mockData.js'
 import { formatMoney } from '../utils/formatMoney.js'
+import { Wallet, TrendingUp, TrendingDown } from 'lucide-react'
 import { formatAppointmentDate, formatShortDate } from '../utils/dateUtils.js'
 import Swal from 'sweetalert2'
+
 
 // Cálculos con los datos simulados (se hacen una vez, fuera del componente).
 const totalBalance = accounts.reduce((total, account) => total + account.balance, 0)
@@ -46,19 +48,28 @@ function Dashboard() {
       <div className="row g-3 mb-4">
         <div className="col-md-4">
           <div className="card card-body">
-            <span className="text-muted small">Saldo total</span>
+            <span className="text-muted small d-flex align-items-center gap-2">
+              <Wallet size={18} />
+              Saldo total
+            </span>
             <span className="fs-4 fw-bold">{formatMoney(totalBalance)}</span>
           </div>
         </div>
         <div className="col-md-4">
           <div className="card card-body">
-            <span className="text-muted small">Ingresos</span>
+            <span className="text-muted small d-flex align-items-center gap-2">
+              <TrendingUp size={18} className="text-success" />
+              Ingresos
+            </span>
             <span className="fs-4 fw-bold text-success">{formatMoney(income)}</span>
           </div>
         </div>
         <div className="col-md-4">
           <div className="card card-body">
-            <span className="text-muted small">Gastos</span>
+            <span className="text-muted small d-flex align-items-center gap-2">
+              <TrendingDown size={18} className="text-danger" />
+              Gastos
+            </span>
             <span className="fs-4 fw-bold text-danger">{formatMoney(expenses)}</span>
           </div>
         </div>
