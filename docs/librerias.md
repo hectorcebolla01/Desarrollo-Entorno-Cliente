@@ -10,7 +10,7 @@ Todas se instalan con `npm install` a partir de `package.json`.
 | **sweetalert2** | Alertas de éxito y de error con el mensaje de la API, y confirmación antes de cancelar una cita | `pages/Appointments.jsx`, `Offices.jsx`, `Register.jsx`, `Login.jsx`, `Dashboard.jsx` |
 | **date-fns** | Conversión entre el formato del `<input type="date">` (`YYYY-MM-DD`) y el de la API (`DD/MM/YYYY` y `DD/MM/YYYY HH:00:00`), y fechas legibles en español ("viernes, 12 de marzo de 2027 · 10:00") | `utils/dateUtils.js`, `pages/Register.jsx` |
 | **bootstrap** | Rejilla responsive, tarjetas, formularios, tablas y botones. Sus colores se personalizan desde Sass | `main.jsx` (CSS) y clases en todos los componentes |
-| **lucide-react** | Iconos como componentes de React | *(se integra en la fase 6, paso 2)* |
+| **lucide-react** | Iconos SVG como componentes de React (`<Wallet size={18} />`): heredan el color del texto (`currentColor`) y Vite solo empaqueta los que se importan. Menú lateral (un icono por sección guardado en el array `menuItems`), logo y botón "Cerrar sesión" de la barra superior, y tarjetas de finanzas del inicio | `components/layout/Sidebar.jsx`, `Navbar.jsx`, `pages/Dashboard.jsx` |
 
 ## Librerías adicionales (bonus: no vistas en clase)
 
