@@ -45,6 +45,7 @@ export async function request(path, { method = "GET", body } = {}) {
         // en ese caso el token ya no sirve y lo borramos.
         if (data?.msg) {
             removeToken()
+            window.location.href = '/login'
         }
         const error = new Error(data?.error || data?.msg || `Error ${response.status}`)
         error.status = response.status
