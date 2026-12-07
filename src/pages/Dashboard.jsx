@@ -10,6 +10,7 @@ import { useAppointments } from '../hooks/useAppointments.js'
 import { accounts, transactions } from '../data/mockData.js'
 import { formatMoney } from '../utils/formatMoney.js'
 import { formatAppointmentDate, formatShortDate } from '../utils/dateUtils.js'
+import Swal from 'sweetalert2'
 
 // Cálculos con los datos simulados (se hacen una vez, fuera del componente).
 const totalBalance = accounts.reduce((total, account) => total + account.balance, 0)
