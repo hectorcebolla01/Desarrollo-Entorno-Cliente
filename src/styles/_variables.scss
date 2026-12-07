@@ -1,7 +1,23 @@
-// Variables de diseño de MADBANK (colores provisionales del plan, sección 9).
-// Se ajustarán en la fase 6 (diseño definitivo).
-$color-primary: #0b2545; // azul marino
+// Identidad visual de MADBANK: todos los colores y medidas en un solo sitio.
+// Si cambia un color, solo se toca aquí y se actualiza en toda la app.
+
+// ---- Colores de marca ----
+$color-primary: #0b2545;       // azul marino (color principal)
+$color-primary-light: #13315c; // azul un poco más claro (hover)
+$color-accent: #8da9c4;        // azul grisáceo (detalles)
 $color-white: #ffffff;
-$color-light-gray: #f1f3f5;
-$color-income: #198754; // verde para ingresos
-$color-expense: #dc3545; // rojo para gastos
+$color-light-gray: #f1f3f5;    // fondo de la app
+$color-border: #e3e7ec;
+$color-text-muted: #6c7a89;
+
+// ---- Colores de dinero ----
+$color-income: #1a9a5b;  // verde ingresos
+$color-expense: #d64045; // rojo gastos
+
+// ---- Tipografía ----
+$font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+// ---- Medidas ----
+$radius: 12px;
+$shadow: 0 2px 8px rgba(11, 37, 69, 0.08);
+$sidebar-width: 240px;

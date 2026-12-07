@@ -1,10 +1,74 @@
 // Estilos generales que afectan a toda la aplicación.
 @use 'variables' as *;
 
+// Sobrescribimos algunas variables CSS de Bootstrap para que use los colores de MADBANK.
+:root {
+  --bs-body-font-family: #{$font-family};
+  --bs-link-color-rgb: 11, 37, 69;
+  --bs-link-hover-color-rgb: 19, 49, 92;
+  // verde y rojo de MADBANK para text-success / text-danger (ingresos y gastos)
+  --bs-success-rgb: 26, 154, 91;
+  --bs-danger-rgb: 214, 64, 69;
+}
+
+// Fondo gris claro solo en el body (las tarjetas y los inputs siguen en blanco).
 body {
   background-color: $color-light-gray;
 }
 
-h1 {
+h1, h2, h3 {
   color: $color-primary;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+// Tarjetas: sin borde, con sombra suave y esquinas redondeadas.
+.card {
+  border: none;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+// Botón principal en azul MADBANK (Bootstrap usa variables propias en cada botón).
+.btn-primary {
+  --bs-btn-bg: #{$color-primary};
+  --bs-btn-border-color: #{$color-primary};
+  --bs-btn-hover-bg: #{$color-primary-light};
+  --bs-btn-hover-border-color: #{$color-primary-light};
+  --bs-btn-active-bg: #{$color-primary-light};
+  --bs-btn-disabled-bg: #{$color-primary};
+  --bs-btn-disabled-border-color: #{$color-primary};
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #{$color-primary};
+  --bs-btn-border-color: #{$color-primary};
+  --bs-btn-hover-bg: #{$color-primary};
+  --bs-btn-hover-border-color: #{$color-primary};
+  --bs-btn-active-bg: #{$color-primary};
+}
+
+// Inputs: borde suave y foco en azul MADBANK.
+.form-control,
+.form-select {
+  border-color: $color-border;
+  border-radius: 8px;
+
+  &:focus {
+    border-color: $color-accent;
+    box-shadow: 0 0 0 0.2rem rgba(141, 169, 196, 0.35);
+  }
+}
+
+// Tablas dentro de tarjetas.
+.table {
+  th {
+    color: $color-text-muted;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
 }

@@ -4,6 +4,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/600.css'
+import '@fontsource/inter/700.css'
+
 // 1º Bootstrap (estilos base) y 2º nuestros estilos Sass, para poder sobrescribirlo.
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './styles/main.scss'
