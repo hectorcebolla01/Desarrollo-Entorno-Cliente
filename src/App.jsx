@@ -9,7 +9,8 @@ import Accounts from './pages/Accounts.jsx'
 import Cards from './pages/Cards.jsx'
 import Appointments from './pages/Appointments.jsx'
 import Advisors from './pages/Advisors.jsx'
-import Login from './pages/login.jsx'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
       {/* Ruta "padre": todas las páginas de dentro se pintan en el <Outlet /> de MainLayout */}
       {/* Login va fuera del layout: es una página a pantalla completa, sin menú */}
       <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
       <Route element={<MainLayout />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/transactions" element={<Transactions />} />
