@@ -1,11 +1,15 @@
 // Estructura común a todas las páginas: Navbar arriba, Sidebar a la izquierda
 // y la zona de contenido a la derecha.
 // <Outlet /> es el hueco donde React Router pinta la página de la ruta actual.
-import { Outlet } from 'react-router-dom'
 import Navbar from './Navbar.jsx'
 import Sidebar from './Sidebar.jsx'
+import { Navigate, Outlet } from 'react-router-dom'
+import { isLoggedIn } from '../../services/clientService.js'
 
 function MainLayout() {
+  if (!isLoggedIn()) {
+    return <Navigate to="/login" replace />
+  }
   return (
     <div className="d-flex flex-column min-vh-100">
       <Navbar />
