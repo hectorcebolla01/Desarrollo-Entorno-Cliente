@@ -29,9 +29,7 @@ function Dashboard() {
         setProfile(profileData)
         setTotalAppointments(allAppointments.length)
       })
-      .catch(() => {
-        // Si falla (p. ej. token caducado), request() ya se encarga de llevar al login.
-      })
+      .catch((err) => Swal.fire('Error al cargar el inicio', err.message, 'error'))
   }, [])
 
   return (
