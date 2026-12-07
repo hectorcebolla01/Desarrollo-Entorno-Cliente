@@ -8,7 +8,7 @@ import Transactions from './pages/Transactions.jsx'
 import Accounts from './pages/Accounts.jsx'
 import Cards from './pages/Cards.jsx'
 import Appointments from './pages/Appointments.jsx'
-import Advisors from './pages/Advisors.jsx'
+import Offices from './pages/Offices.jsx'  
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 
@@ -25,7 +25,7 @@ function App() {
         <Route path="/accounts" element={<Accounts />} />
         <Route path="/cards" element={<Cards />} />
         <Route path="/appointments" element={<Appointments />} />
-        <Route path="/advisors" element={<Advisors />} />
+        <Route path="/offices" element={<Offices />} /> 
         
       </Route>
       {/* Cualquier otra URL vuelve al inicio */}

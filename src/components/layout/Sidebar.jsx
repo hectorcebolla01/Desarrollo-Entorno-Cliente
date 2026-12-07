@@ -10,7 +10,7 @@ const menuItems = [
   { path: '/accounts', label: 'Cuentas' },
   { path: '/cards', label: 'Tarjetas' },
   { path: '/appointments', label: 'Citas bancarias' },
-  { path: '/advisors', label: 'Asesores' },
+  { path: '/offices', label: 'Oficinas' },
 ]
 
 function Sidebar() {
@@ -18,15 +18,15 @@ function Sidebar() {
     <aside className="sidebar bg-white border-end p-3">
       <nav className="nav nav-pills flex-column gap-1">
         {menuItems.map((item) => (
-          <NavLink 
+          <NavLink
             key={item.path}
             to={item.path}
-            end={item.path === "/" }
+            end={item.path === "/"}
             className="nav-link"
-         >  
-          {item.label}
-         </NavLink>
-          
+          >
+            {item.label}
+          </NavLink>
+
         ))}
       </nav>
     </aside>
