@@ -14,6 +14,9 @@ import {
 } from '../services/appointmentService.js'
 import { toApiDate, toApiDay, formatAppointmentDate } from '../utils/dateUtils.js'
 
+import Loading from '../components/common/Loading.jsx'
+import Button from '../components/common/Button.jsx'
+
 // Horario de las oficinas: la API solo acepta horas en punto
 const HOURS = ['09', '10', '11', '12', '13', '16', '17', '18']
 
@@ -121,9 +124,9 @@ function Appointments() {
               ))}
             </select>
 
-            <button type="submit" className="btn btn-primary" disabled={saving}>
-              {saving ? 'Reservando...' : 'Reservar cita'}
-            </button>
+            <Button type="submit" loading={saving} loadingText="Guardando...">
+              Crear oficina
+            </Button>
           </form>
         </div>
 
@@ -132,7 +135,7 @@ function Appointments() {
           <div className="card card-body">
             <h2 className="h5 mb-3">Mis citas</h2>
 
-            {loading && <p>Cargando citas...</p>}
+            {loading && <Loading text="Cargando citas..." />}
             {error && <div className="alert alert-danger">{error}</div>}
             {!loading && !error && appointments.length === 0 && (
               <p className="text-muted">No tienes citas pendientes.</p>

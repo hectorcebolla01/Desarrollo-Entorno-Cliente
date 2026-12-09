@@ -6,6 +6,8 @@ import Swal from 'sweetalert2'
 import { format, parseISO } from 'date-fns'
 import { registerClient } from '../services/clientService.js'
 
+import Button from '../components/common/Button.jsx'
+
 // Valores iniciales del formulario: un campo por cada dato que acepta POST /register
 const initialForm = {
     username: '',
@@ -94,9 +96,9 @@ function Register() {
                     </div>
                 </div>
 
-                <button type="submit" className="btn btn-primary w-100 mt-4" disabled={loading}>
-                    {loading ? 'Creando cuenta...' : 'Crear cuenta'}
-                </button>
+                <Button type="submit" className="w-100 mt-4" loading={loading} loadingText="Creando cuenta...">
+                    Crear cuenta
+                </Button>
 
                 <p className="text-center mt-3 mb-0">
                     ¿Ya eres cliente? <Link to="/login">Inicia sesión</Link>

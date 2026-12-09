@@ -5,6 +5,8 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import Swal from "sweetalert2";
 import { loginClient, isLoggedIn } from "../services/clientService";
 
+import Button from '../components/common/Button.jsx'
+
 function Login() {
     // Estado del formulario: cada input guarda aquí lo que escribe el usuario.
     const [username, setUsername] = useState('')
@@ -63,9 +65,9 @@ function Login() {
                     />
                 </div>
 
-                <button type="submit" className="btn btn-primary w-100" disabled={loading}>
-                    {loading ? 'Entrando...' : 'Entrar'}
-                </button>
+                <Button type="submit" className="w-100" loading={loading} loadingText="Entrando...">
+                    Entrar
+                </Button>
 
                 <p className="text-center mt-3 mb-0">
                     ¿Aún no eres cliente? <Link to="/register">Regístrate</Link>

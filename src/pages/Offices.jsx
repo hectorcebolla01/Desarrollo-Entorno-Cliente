@@ -7,6 +7,9 @@ import Swal from 'sweetalert2'
 import { getOffices, createOffice } from '../services/officeService.js'
 import { defaultOffices } from '../data/defaultOffices.js'
 
+import Loading from '../components/common/Loading.jsx'
+import Button from '../components/common/Button.jsx'
+
 // Valores iniciales del formulario: los campos que acepta POST /centers
 const initialForm = { name: '', address: '', phone: '' }
 
@@ -78,7 +81,7 @@ function Offices() {
       <div className="row g-4">
         {/* ---- Lista de oficinas ---- */}
         <div className="col-lg-8">
-          {loading && <p>Cargando oficinas...</p>}
+          {loading && <Loading text="Cargando oficinas..." />}
           {/* Solo aparece si falta alguna oficina predeterminada */}
           {!loading && misingOffice.length > 0 && (
             <div className="alert alert-info d-flex justify-content-between align-items-center">
@@ -122,9 +125,9 @@ function Offices() {
             <input id="phone" name="phone" type="tel" className="form-control mb-3"
               value={form.phone} onChange={handleChange} />
 
-            <button type="submit" className="btn btn-primary" disabled={saving}>
-              {saving ? 'Guardando...' : 'Crear oficina'}
-            </button>
+            <Button type="submit" loading={saving} loadingText="Guardando...">
+              Crear oficina
+            </Button>
           </form>
         </div>
       </div>
