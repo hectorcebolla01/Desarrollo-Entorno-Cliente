@@ -54,7 +54,7 @@ function Transactions() {
 
       {/* ---- Tabla ---- */}
       <div className="card">
-        <table className="table mb-0">
+        <table className="table table-hover mb-0">
           <thead>
             <tr>
               <th>Fecha</th>

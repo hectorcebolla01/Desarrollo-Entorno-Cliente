@@ -1,0 +1,24 @@
+// Estilos de piezas concretas de la app.
+@use 'variables' as *;
+
+// Tarjeta bancaria con aspecto de tarjeta de plástico (página Tarjetas).
+.bank-card {
+    background: linear-gradient(135deg, $color-primary, $color-primary-light);
+    color: $color-white;
+    min-height: 170px;
+
+    // Dentro de la tarjeta oscura, el texto gris de Bootstrap no se leería bien.
+    .text-muted {
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+}
+
+// Las tarjetas de oficina y las de cita se elevan un poco al pasar el ratón.
+.card-hover {
+    transition: transform 0.15s, box-shadow 0.15s;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(11, 37, 69, 0.12);
+    }
+}

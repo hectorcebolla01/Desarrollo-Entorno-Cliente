@@ -12,7 +12,7 @@ function Cards() {
       <div className="row g-3">
         {cards.map((card) => (
           <div key={card.id} className="col-md-6 col-lg-4">
-            <div className="card card-body h-100">
+            <div className="card card-body h-100 bank-card">
               <div className="d-flex justify-content-between align-items-center mb-3">
                 <span className="fw-bold">Tarjeta {card.type}</span>
                 <span className={`badge ${card.status === 'Activa' ? 'text-bg-success' : 'text-bg-danger'}`}>

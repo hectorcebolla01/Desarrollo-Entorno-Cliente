@@ -5,6 +5,7 @@
 import { useState, useEffect } from 'react'
 import Swal from 'sweetalert2'
 import { getOffices, createOffice } from '../services/officeService.js'
+import { defaultOffices } from '../data/defaultOffices.js'
 
 // Valores iniciales del formulario: los campos que acepta POST /centers
 const initialForm = { name: '', address: '', phone: '' }
@@ -27,6 +28,27 @@ function Offices() {
   useEffect(() => {
     loadOffices()
   }, [])
+
+  // Estado derivado: oficinas predeterminadas que todavía NO están en la API
+  // Se recalcula en cada render a partir de "offices", no hace falta otro useState
+  const officeNames = offices.map((office) => office.name)
+  const misingOffice = defaultOffices.filter((office) => !officeNames.includes(office.name))
+
+  // Crea en la API las oficinas predeterminadas que faltan
+  async function handleLoadDefaults() {
+    setSaving(true)
+    try {
+      await Promise.all(misingOffice.map((office) => createOffice(office)))
+      Swal.fire("Oficinas cargadas", `Se han creado ${misingOffice.length} Oficinas`, "success")
+      loadOffices()
+    }
+    catch (err) {
+      Swal.fire("No se han podido cargar las oficinas", err.message, "error")
+    }
+    finally {
+      setSaving(false)
+    }
+  }
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -57,11 +79,20 @@ function Offices() {
         {/* ---- Lista de oficinas ---- */}
         <div className="col-lg-8">
           {loading && <p>Cargando oficinas...</p>}
+          {/* Solo aparece si falta alguna oficina predeterminada */}
+          {!loading && misingOffice.length > 0 && (
+            <div className="alert alert-info d-flex justify-content-between align-items-center">
+              <span>Faltan {misingOffice.length} oficinas predeterminadas de MADBANK.</span>
+              <button type="button" className="btn btn-primary btn-sm" onClick={handleLoadDefaults} disabled={saving}>
+                Cargar oficinas
+              </button>
+            </div>
+          )}
 
           <div className="row g-3">
             {offices.map((office) => (
               <div key={office.name} className="col-md-6">
-                <div className="card h-100">
+                <div className="card h-100 card-hover">
                   <div className="card-body">
                     <h2 className="h6 card-title">{office.name}</h2>
                     <p className="card-text mb-1">{office.address}</p>

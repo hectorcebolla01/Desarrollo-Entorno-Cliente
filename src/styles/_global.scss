@@ -16,7 +16,13 @@ body {
   background-color: $color-light-gray;
 }
 
-h1, h2, h3 {
+// Títulos en azul MADBANK. Añadimos .h5 y .h6 porque Bootstrap les pone
+// su propio color y grosor, y los usamos en los títulos de las tarjetas.
+h1,
+h2,
+h3,
+.h5,
+.h6 {
   color: $color-primary;
   font-weight: 700;
 }
@@ -64,7 +70,17 @@ h1 {
 }
 
 // Tablas dentro de tarjetas.
+.card:has(> .table) {
+  overflow: hidden; // la tabla respeta las esquinas redondeadas de la tarjeta
+}
+
 .table {
+  td {
+    vertical-align: middle;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
   th {
     color: $color-text-muted;
     font-size: 0.8rem;
