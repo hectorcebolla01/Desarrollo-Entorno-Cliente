@@ -11,6 +11,7 @@ import {
   createAppointment,
   cancelAppointment,
   getAppointmentsByDay,
+  ActualAppointment
 } from '../services/appointmentService.js'
 import { toApiDate, toApiDay, formatAppointmentDate } from '../utils/dateUtils.js'
 
@@ -51,10 +52,12 @@ function Appointments() {
     event.preventDefault()
     setSaving(true)
     try {
-      await createAppointment(form.center, toApiDate(form.day, form.hour))
-      Swal.fire('Cita reservada', 'Te esperamos en la oficina', 'success')
-      setForm({ ...form, day: '' })
-      reload() // volvemos a pedir "Mis citas" para ver la nueva
+      if (ActualAppointment(form.day)) {
+        await createAppointment(form.center, toApiDate(form.day, form.hour))
+        Swal.fire('Cita reservada', 'Te esperamos en la oficina', 'success')
+        setForm({ ...form, day: '' })
+        reload() // volvemos a pedir "Mis citas" para ver la nueva
+      }
     } catch (err) {
       // 409 franja ocupada, 400 oficina o fecha incorrecta...
       Swal.fire('No se ha podido reservar', err.message, 'error')
